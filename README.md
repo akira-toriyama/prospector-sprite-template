@@ -50,9 +50,11 @@ your run. They never enter this repository, yours, or zmk-vfx-beacon's.
 
 The sprites are © The Pokémon Company (PokeAPI/sprites' `LICENCE.txt`); the
 names come from a BSD-3-Clause data set; Pokémon and the Pokémon character
-names are trademarks of Nintendo. Build the image for your own device and
-your own use. Do not publish the artifact, the firmware or anything made from
-the pictures, and keep the repository private.
+names are trademarks of Nintendo. This repository is not affiliated with,
+endorsed or sponsored by Nintendo, Creatures Inc., GAME FREAK inc. or The
+Pokémon Company. Build the image for your own device and your own use. Do not
+publish the artifact, the firmware or anything made from the pictures, and keep
+the repository private.
 
 Another source of `<number>.gif` files, or of names, goes in the workflow's
 commented `with:` lines (a repository other than the default needs its commit
