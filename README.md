@@ -35,6 +35,13 @@ config", The least, step 2). Until then the bar reads
 itself; add `CONFIG_BEACON_SCREEN_OFF_AFTER_S=300` under `extra_conf` in the
 workflow for the five-minute timeout).
 
+Build the keyboard from the same commit of zmk-vfx-beacon as the image. The
+image's commit is in the `uses:` line of
+`.github/workflows/prospector-sprite.yml`, and the keyboard's is the module's
+`revision` in its `config/west.yml`: when you change one, change the other.
+When the two send and read different versions of the status payload, the `HP`
+beside the bar stays grey and the bar reads `--/100`.
+
 This image takes its sprite from the build only: it has no BLE receiver, so it
 neither advertises nor connects, and zmk-vfx-beacon's sprite sender cannot swap
 its sprite. To show another sprite, run the workflow again and flash again.
@@ -58,17 +65,23 @@ the repository private.
 
 Another source of `<number>.gif` files, or of names, goes in the workflow's
 commented `with:` lines (a repository other than the default needs its commit
-given too); a private one needs a token in the repository's secrets, named in
-the commented `secrets:` lines.
+given too, as a full SHA); a private one needs a token in the repository's
+secrets, named in the commented `secrets:` lines.
 
 ## When the run fails
 
-The log says where: `sprite_fetch:` lines for a GIF or CSV that could not be
-fetched (a number with no GIF, a repository without its commit); CMake for a
-GIF that does not convert or does not fit the LVGL pool; a `static assertion`
-for one wider or taller than the sprite box; `region 'FLASH' overflowed` for a
-pack too large for the flash. zmk-vfx-beacon's README, "The sprite", lists the
-limits.
+The log says where:
+
+- `sprite_fetch:` for a GIF or CSV that could not be fetched (a number with no
+  GIF, a repository without its commit, a commit that is not a full SHA), or a
+  `name` that the bar cannot show.
+- `did not take the value`, after the name of an option, for a line of
+  `extra_conf` that has no effect.
+- CMake for a GIF that does not convert or does not fit the LVGL pool.
+- `static assertion failed` for a GIF wider or taller than the sprite box.
+- ``region `FLASH' overflowed`` for a pack too large for the flash.
+
+zmk-vfx-beacon's README, "The sprite", lists the limits.
 
 If your repository's settings require actions to be pinned by SHA, the tag
 references inside zmk-vfx-beacon's reusable workflow (`actions/checkout@v7`) may
