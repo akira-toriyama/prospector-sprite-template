@@ -8,11 +8,12 @@ name: prospector-sprite
 # `prospector-sprite` holds prospector-sprite.uf2.
 #
 # The `uses:` line pins zmk-vfx-beacon by commit, so this workflow changes only
-# when you change it; a newer zmk-vfx-beacon is a newer SHA there. The other
-# inputs of the reusable (another repository of GIFs or names, a name of your
-# own, extra Kconfig lines) go under `with:`; a private repository's token
-# goes under `secrets:` (both commented below). Nothing of the picture lives
-# in this repository: only in the run and its artifact.
+# when you change it. The image is built from that commit: pin the same one in
+# your keyboard's config (README, "What the image does"). The other inputs of
+# the reusable (another repository of GIFs or names, a name of your own, extra
+# Kconfig lines, an overlay) go under `with:`; a private repository's token goes
+# under `secrets:` (both commented below). Nothing of the picture lives in this
+# repository: only in the run and its artifact.
 
 on:
   workflow_dispatch:
@@ -35,18 +36,20 @@ permissions:
 
 jobs:
   sprite:
-    uses: akira-toriyama/zmk-vfx-beacon/.github/workflows/prospector-sprite.yml@e2b9f64799f728d3c931216db4b7c915aadd6f60
+    uses: akira-toriyama/zmk-vfx-beacon/.github/workflows/prospector-sprite.yml@d410c989e5bf73344ebec3cb3c8027aebe868d9c
     with:
       number: ${{ inputs.number }}
       lang: ${{ inputs.lang }}
-      # name: "My sprite"            # a name of your own (15 bytes, printable ASCII or katakana)
+      # name: "My sprite"            # a name of your own: 15 bytes of UTF-8 at most, all printable ASCII or
+      #                              # all katakana, without a double quote, a backslash or ??
       # extra_conf: |                # Kconfig lines appended to the image's prospector.conf
       #   CONFIG_BEACON_SCREEN_OFF_AFTER_S=300
+      # extra_overlay: "&st7789v { mipi-max-frequency = <16000000>; };"   # devicetree applied over the shield's
       # sprites_repo: owner/repo     # another repository of <number>.gif files ...
-      # sprites_ref: <commit sha>    # ... at a commit of it (required with it)
+      # sprites_ref: <commit sha>    # ... at a commit of it, the full SHA (required with it)
       # sprites_dir: path/in/it
       # names_repo: owner/repo       # another repository of the species names CSV ...
-      # names_ref: <commit sha>      # ... at a commit of it (required with it)
+      # names_ref: <commit sha>      # ... at a commit of it, the full SHA (required with it)
       # names_path: path/in/it.csv
     # secrets:
     #   sprites_token: ${{ secrets.SPRITES_TOKEN }}   # for a private sprites or names repository
